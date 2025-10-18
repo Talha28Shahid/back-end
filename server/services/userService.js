@@ -29,3 +29,15 @@ export const deleteManagerService = async (id) => {
 
   await User.findByIdAndDelete(id);
 };
+
+export async function getAllManagers() {
+  try {
+    const managers = await User.find({ role: ROLES.MANAGER }).select(
+      "-password"
+    );
+    return managers;
+  } catch (err) {
+    console.error("Error fetching managers:", err);
+    throw err;
+  }
+}

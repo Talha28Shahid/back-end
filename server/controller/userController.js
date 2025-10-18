@@ -1,6 +1,7 @@
 import {
   createManagerService,
   deleteManagerService,
+  getAllManagers,
 } from "../services/userService.js";
 
 export const createManager = async (req, res) => {
@@ -9,6 +10,14 @@ export const createManager = async (req, res) => {
     res.status(201).json(manager);
   } catch (error) {
     res.status(400).json({ message: error.message });
+  }
+};
+export const getManager = async (req, res) => {
+  try {
+    const managers = await getAllManagers();
+    res.status(200).json(managers);
+  } catch (error) {
+    res.status(404).json({ message: error.message });
   }
 };
 
